@@ -9,6 +9,7 @@ import (
 type Config struct {
 	Port string
 	Env  string // dev, stage, prod
+	DatabaseURL string
 }
 
 // any function that must be executed without returning any error must get panicked and 
@@ -28,8 +29,15 @@ func MustLoad() Config {
 		panic("ENV is required")
 	}
 
+	dbUrl := os.Getenv("DATABASE_URL")
+
+	if dbUrl == "" {
+		panic("Database URL is required")
+	}
+
 	return Config{
 		Port: port,
 		Env:  env,
+		DatabaseURL: dbUrl,
 	}
 }
