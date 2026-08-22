@@ -3,3 +3,6 @@ build:
 
 run: build
 	@./bin/api
+
+migrate-up:
+	@go run ./cmd/migrate up
